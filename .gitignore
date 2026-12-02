@@ -1,0 +1,30 @@
+# --- Secrets (keep .env.example tracked) ---
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# --- Node / frontend ---
+node_modules/
+dist/
+
+# --- Runtime data (vector DB, uploads, extracted images) ---
+backend/data/
+backend/data/chroma/
+backend/data/uploads/
+backend/data/images/
+
+# --- OS / editor ---
+.DS_Store
+.vscode/
+.idea/
+*.log

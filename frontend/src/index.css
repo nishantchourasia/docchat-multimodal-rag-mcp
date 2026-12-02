@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-fade-up: fade-up 0.35s ease-out both;
+
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased dark:bg-[#0b0d12] dark:text-slate-200;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  ::selection { @apply bg-indigo-500/25; }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/60 bg-white/65 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl
+           dark:border-white/[0.07] dark:bg-white/[0.035] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)];
+  }
+  .skeleton {
+    @apply rounded-md;
+    background: linear-gradient(90deg, rgb(148 163 184 / 0.12) 0%, rgb(148 163 184 / 0.28) 40%, rgb(148 163 184 / 0.12) 80%);
+    background-size: 800px 100%;
+    animation: var(--animate-shimmer);
+  }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: rgb(148 163 184 / 0.35) transparent; }
+}
+
+/* Markdown answer polish */
+.answer :where(p, li) { @apply leading-7; }
+.answer :where(code):not(pre code) {
+  @apply rounded bg-slate-200/70 px-1 py-0.5 text-[0.85em] font-normal before:content-none after:content-none dark:bg-white/10;
+}
+.answer pre { @apply rounded-xl border border-slate-200 bg-slate-900 dark:border-white/10; }
+.answer table { @apply text-sm; }
